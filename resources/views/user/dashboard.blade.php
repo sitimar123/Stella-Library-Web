@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Akun Saya — Stella Library</title>
     <link rel="stylesheet" href="{{ asset('style.css') }}">
+
     <style>
         .dash-wrap { max-width: 1180px; margin: 36px auto 64px; padding: 0 24px; }
         .dash-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; margin-bottom: 28px; }
@@ -39,13 +40,22 @@
         .btn-mini { display: inline-block; padding: 6px 12px; border-radius: 8px; font-size: 12px; font-weight: 600; text-decoration: none; border: none; cursor: pointer; }
         .btn-gold { background: #b58b3b; color: #fff; }
         .btn-danger { background: #fde8e7; color: #a12622; }
+        .btn-bayar { background: #20344d; color: #fff; }
+        .btn-bayar:hover { background: #304b6b; }
+        .denda-belum { color: #b42318; font-weight: 700; }
+        .denda-lunas { color: #216e39; font-weight: 700; }
+        .denda-tidak { color: #777; }
+        .tanggal-bayar { display: block; font-size: 11px; color: #777; margin-top: 4px; }
+
+        @media (max-width: 700px) {
+            .dash-wrap { padding: 0 14px; }
+            .panel-card { padding: 18px; }
+            .dash-header h1 { font-size: 25px; }
+        }
     </style>
 </head>
+
 <body>
-@php
-    /** @var \App\Models\User $user */
-    /** @var \App\Models\Anggota|null $anggota */
-@endphp
 
 <header class="navbar">
     <a href="{{ route('katalog') }}" class="brand">
@@ -63,14 +73,18 @@
 
     <div class="nav-actions">
         <span class="btn-login">{{ $user->nama_lengkap ?: $user->username }}</span>
+
         <form method="POST" action="{{ route('logout') }}" style="display: inline; margin: 0;">
             @csrf
-            <button type="submit" class="btn-primary btn-small" style="border: none; cursor: pointer;">Logout</button>
+            <button type="submit" class="btn-primary btn-small" style="border: none; cursor: pointer;">
+                Logout
+            </button>
         </form>
     </div>
 </header>
 
 <main class="dash-wrap">
+
     @if(session('success'))
         <div style="margin-bottom: 18px; padding: 14px 18px; border-radius: 12px; background: #e5f6e9; color: #216e39; font-size: 14px; font-weight: 600;">
             ✓ {{ session('success') }}
@@ -88,7 +102,10 @@
             <span class="section-kicker">AREA ANGGOTA</span>
             <h1>Halo, {{ $user->nama_lengkap ?: $user->username }}</h1>
         </div>
-        <a href="{{ route('katalog') }}#katalog" class="btn-primary">+ Pinjam Buku Lainnya</a>
+
+        <a href="{{ route('katalog') }}#katalog" class="btn-primary">
+            + Pinjam Buku Lainnya
+        </a>
     </div>
 
     <div class="stats-grid">
@@ -96,10 +113,12 @@
             <small>Total Riwayat Pinjam</small>
             <strong>{{ $totalPinjam }}</strong>
         </div>
+
         <div class="stat-card">
             <small>Menunggu / Sedang Dipinjam</small>
             <strong>{{ $sedangAktif }}</strong>
         </div>
+
         <div class="stat-card">
             <small>Sudah Dikembalikan</small>
             <strong>{{ $sudahKembali }}</strong>
@@ -108,22 +127,45 @@
 
     <div class="panel-card">
         <h2>Profil Anggota</h2>
+
         @if($anggota)
             <div class="profile-grid">
-                <div class="profile-item"><span>NIM</span><strong>{{ $anggota->nim }}</strong></div>
-                <div class="profile-item"><span>Nama Lengkap</span><strong>{{ $anggota->nama }}</strong></div>
-                <div class="profile-item"><span>Jurusan</span><strong>{{ $anggota->jurusan }}</strong></div>
-                <div class="profile-item"><span>No. HP</span><strong>{{ $anggota->no_hp ?: '-' }}</strong></div>
-                <div class="profile-item"><span>Alamat</span><strong>{{ $anggota->alamat ?: '-' }}</strong></div>
+                <div class="profile-item">
+                    <span>NIM</span>
+                    <strong>{{ $anggota->nim }}</strong>
+                </div>
+
+                <div class="profile-item">
+                    <span>Nama Lengkap</span>
+                    <strong>{{ $anggota->nama }}</strong>
+                </div>
+
+                <div class="profile-item">
+                    <span>Jurusan</span>
+                    <strong>{{ $anggota->jurusan }}</strong>
+                </div>
+
+                <div class="profile-item">
+                    <span>No. HP</span>
+                    <strong>{{ $anggota->no_hp ?: '-' }}</strong>
+                </div>
+
+                <div class="profile-item">
+                    <span>Alamat</span>
+                    <strong>{{ $anggota->alamat ?: '-' }}</strong>
+                </div>
             </div>
         @else
-            <p style="color: #777; font-size: 14px;">Profil anggota belum tertaut dengan akun ini.</p>
+            <p style="color: #777; font-size: 14px;">
+                Profil anggota belum tertaut dengan akun ini.
+            </p>
         @endif
     </div>
 
     {{-- PENGINGAT PENGEMBALIAN BUKU --}}
     <div class="panel-card panel-reminder">
         <h2>🔔 Pengingat Pengembalian Buku</h2>
+
         @if(count($pengingatList) > 0)
             @foreach($pengingatList as $notif)
                 @php
@@ -133,11 +175,14 @@
                         default      => 'reminder-aman',
                     };
                 @endphp
+
                 <div class="reminder-item {{ $kelasKotak }}">
                     <div class="reminder-title">{{ $notif['judul_info'] }}</div>
                     <div class="reminder-book">{{ $notif['judul_buku'] }}</div>
                     <div class="reminder-msg">{{ $notif['pesan'] }}</div>
-                    <div class="reminder-due">Batas pengembalian: {{ $notif['batas'] }}</div>
+                    <div class="reminder-due">
+                        Batas pengembalian: {{ $notif['batas'] }}
+                    </div>
                 </div>
             @endforeach
         @else
@@ -147,8 +192,10 @@
         @endif
     </div>
 
+    {{-- RIWAYAT PEMINJAMAN DAN DENDA --}}
     <div class="panel-card">
         <h2>Riwayat & Status Peminjaman Buku</h2>
+
         @if(count($riwayat) > 0)
             <div class="table-wrap">
                 <table>
@@ -159,43 +206,112 @@
                             <th>Jatuh Tempo</th>
                             <th>Tanggal Kembali</th>
                             <th>Status</th>
+                            <th>Denda</th>
                             <th>Aksi</th>
                         </tr>
                     </thead>
+
                     <tbody>
                         @foreach($riwayat as $item)
                             @php
                                 $statusLower = strtolower(trim((string) $item->status));
+                                $statusDendaLower = strtolower(trim((string) $item->status_denda));
+
                                 $statusClass = match($statusLower) {
-                                    'dipinjam', 'disetujui', 'terlambat'    => 'st-dipinjam',
-                                    'dikembalikan'                          => 'st-dikembalikan',
-                                    'ditolak', 'dibatalkan'                 => 'st-ditolak',
-                                    default                                 => 'st-menunggu',
+                                    'dipinjam', 'disetujui', 'terlambat' => 'st-dipinjam',
+                                    'dikembalikan' => 'st-dikembalikan',
+                                    'ditolak', 'dibatalkan' => 'st-ditolak',
+                                    default => 'st-menunggu',
                                 };
+
+                                $dendaSudahLunas = in_array(
+                                    $statusDendaLower,
+                                    ['lunas', 'lunas (simulasi)']
+                                );
                             @endphp
+
                             <tr>
                                 <td>
-                                    <strong>{{ $item->buku->judul ?? 'Buku dihapus' }}</strong><br>
-                                    <small style="color: #777;">{{ $item->buku->pengarang ?? '' }}</small>
+                                    <strong>{{ $item->buku->judul ?? 'Buku dihapus' }}</strong>
+                                    <br>
+                                    <small style="color: #777;">
+                                        {{ $item->buku->pengarang ?? '' }}
+                                    </small>
                                 </td>
+
                                 <td>{{ $item->tanggal_pinjam ?: '-' }}</td>
                                 <td>{{ $item->tanggal_jatuh_tempo ?: '-' }}</td>
                                 <td>{{ $item->tanggal_kembali ?: '-' }}</td>
+
                                 <td>
-                                    <span class="badge-status {{ $statusClass }}">{{ ucfirst($item->status) }}</span>
+                                    <span class="badge-status {{ $statusClass }}">
+                                        {{ ucfirst($item->status) }}
+                                    </span>
                                 </td>
+
+                                <td>
+                                    @if((int) $item->denda_total > 0)
+                                        <strong>
+                                            Rp{{ number_format((int) $item->denda_total, 0, ',', '.') }}
+                                        </strong>
+
+                                        @if($dendaSudahLunas)
+                                            <span class="tanggal-bayar denda-lunas">
+                                                ✓ Lunas
+                                            </span>
+
+                                            @if($item->tanggal_bayar_denda)
+                                                <span class="tanggal-bayar">
+                                                    {{ \Carbon\Carbon::parse($item->tanggal_bayar_denda)->format('d-m-Y') }}
+                                                </span>
+                                            @endif
+                                        @else
+                                            <span class="tanggal-bayar denda-belum">
+                                                Belum Lunas
+                                            </span>
+                                        @endif
+                                    @else
+                                        <span class="denda-tidak">Rp0</span>
+                                        <span class="tanggal-bayar">Tidak ada denda</span>
+                                    @endif
+                                </td>
+
                                 <td>
                                     <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+
                                         @if($item->buku)
-                                            <a href="{{ route('buku.sinopsis', $item->buku->id_buku) }}" class="btn-mini btn-gold">E-Book</a>
+                                            <a href="{{ route('buku.sinopsis', $item->buku->id_buku) }}"
+                                               class="btn-mini btn-gold">
+                                                E-Book
+                                            </a>
                                         @endif
 
                                         @if($statusLower === 'menunggu')
-                                            <form method="POST" action="{{ route('user.pinjam.batal', $item->id_pinjam) }}" style="margin: 0;">
+                                            <form method="POST"
+                                                  action="{{ route('user.pinjam.batal', $item->id_pinjam) }}"
+                                                  style="margin: 0;">
                                                 @csrf
-                                                <button type="submit" class="btn-mini btn-danger" onclick="return confirm('Batalkan pengajuan peminjaman ini?')">Batalkan</button>
+
+                                                <button type="submit"
+                                                        class="btn-mini btn-danger"
+                                                        onclick="return confirm('Batalkan pengajuan peminjaman ini?')">
+                                                    Batalkan
+                                                </button>
                                             </form>
                                         @endif
+
+                                        {{-- TOMBOL BAYAR DENDA --}}
+                                        @if(
+                                            $item->tanggal_kembali &&
+                                            (int) $item->denda_total > 0 &&
+                                            !$dendaSudahLunas
+                                        )
+                                            <a href="{{ route('user.denda.bayar', $item->id_pinjam) }}"
+                                               class="btn-mini btn-bayar">
+                                                Bayar Denda
+                                            </a>
+                                        @endif
+
                                     </div>
                                 </td>
                             </tr>
@@ -204,9 +320,16 @@
                 </table>
             </div>
         @else
-            <p style="color: #777; font-size: 14px;">Kamu belum memiliki riwayat peminjaman buku. Silakan pilih buku di <a href="{{ route('katalog') }}#katalog" style="color: #b58b3b; font-weight: bold;">Katalog Buku</a>.</p>
+            <p style="color: #777; font-size: 14px;">
+                Kamu belum memiliki riwayat peminjaman buku. Silakan pilih buku di
+                <a href="{{ route('katalog') }}#katalog"
+                   style="color: #b58b3b; font-weight: bold;">
+                    Katalog Buku
+                </a>.
+            </p>
         @endif
     </div>
+
 </main>
 
 </body>
