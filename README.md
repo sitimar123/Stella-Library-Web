@@ -1,59 +1,89 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Stella Library — Sistem Informasi Perpustakaan Digital (Laravel)
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Aplikasi manajemen perpustakaan dan katalog e-book berbasis web yang dibangun menggunakan framework **Laravel** untuk memenuhi Tugas Akhir Mata Kuliah **Pemrograman Website** (Dosen Pengampu: Yulian Ansori, S.Kom., M.Kom.).
 
-## About Laravel
+## Anggota Kelompok (Kelompok X)
+1.**SITI MARIATUL QIBTIAH** — 3337250133 *(Konsep Aplikasi, Basis Data, Fitur Pengunjung & Halaman Katalog)*
+2. **DIMAS SETIAWAN** — 3337250022 *(Mode Baca, & Dashboard Anggota)*
+3. **LEANDRA VITA SATRIA** — 3337250088 *(Dashboard Administrator & Sirkulasi)*
+4. **RAFI DWI RADITHYA** — 3337250083 *(Arsitektur Kode Laravel, Routing, Eloquent ORM, & Blade)*
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Link Video Presentasi
+- **YouTube:** [Tonton Video Presentasi Stella Library](https)
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+---
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Fitur Utama Aplikasi
+1. **Katalog Publik & Pencarian Buku (`/`):** Menampilkan daftar koleksi buku beserta kategori, pengarang, dan indikator stok secara *real-time* (`Tersedia` / `Stok Habis`) dengan fitur pencarian berdasarkan judul, pengarang, maupun kategori.
+2. **Mode Baca E-Book Dua Tahap:**
+   - **Pratinjau Sinopsis (`/buku/{id}/sinopsis`):** Terbuka untuk pengunjung umum tanpa login.
+   - **Pembaca PDF Layar Penuh (`/buku/{id}/baca`):** Dilindungi autentikasi (`middleware('auth')`), hanya dapat diakses setelah pengguna login.
+3. **Autentikasi & Manajemen Peran (`/login`, `/register`, `/logout`):** Registrasi akun baru menyimpan kredensial ke tabel `users` sekaligus profil akademik mahasiswa ke tabel `anggota` menggunakan `DB::transaction`, serta memisahkan hak akses `admin` dan `anggota`.
+4. **Dashboard Anggota (`/user/dashboard`):**
+   - Statistik ringkas (total riwayat pinjam, sedang aktif/menunggu, dan sudah dikembalikan) serta profil mahasiswa.
+   - **Pengingat Pengembalian Buku Otomatis:** Menghitung selisih hari jatuh tempo menggunakan `Carbon` untuk menampilkan peringatan jika peminjaman mendekati atau melewati batas pengembalian.
+   - Riwayat peminjaman dan fitur pembatalan pengajuan berstatus `Menunggu` dengan pengembalian stok otomatis.
+5. **Dashboard Administrator (`/admin/dashboard`):**
+   - **Manajemen Sirkulasi:** Menyetujui peminjaman (otomatis mengisi tanggal pinjam dan jatuh tempo 7 hari), menolak pengajuan (stok kembali +1), dan mencatat pengembalian buku (stok kembali +1).
+   - **Manajemen Koleksi Buku (CRUD + Upload PDF):** Menambah buku baru, mengunggah file e-book `.pdf` ke folder `public/e-book/`, mengedit data buku, dan menghapus buku.
 
-## Learning Laravel
+## Implementasi Teknis Laravel
+- **Routing & Middleware (`routes/web.php`):** Pengelompokan rute publik dan rute terproteksi `middleware('auth')` dengan *named routes*.
+- **Eloquent ORM (`app/Models/`):** Relasi `hasOne` dan `belongsTo` antar model `User`, `Anggota`, `Buku`, dan `Peminjaman`, disertai transaksi database (`DB::transaction` & `lockForUpdate`) untuk menjaga konsistensi stok.
+- **Blade Templating (`resources/views/`):** Antarmuka dinamis menggunakan direktif `@auth`, `@guest`, `@foreach`, `@csrf`, serta *method spoofing* `@method('PUT')` dan `@method('DELETE')`.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+---
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Panduan Instalasi & Menjalankan Project
 
-## Laravel Sponsors
+### Prasyarat
+- PHP >= 8.2 (XAMPP atau Laragon)
+- Composer
+- MySQL / MariaDB
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+### Langkah-Langkah Instalasi
+1. **Clone repository ini:**
+   ```bash
+   git clone [https://github.com/USERNAME_KAMU/stella-laravel.git](https://github.com/USERNAME_KAMU/stella-laravel.git)
+   cd stella-laravel
+   ```
 
-### Premium Partners
+2. **Instal dependency Laravel menggunakan Composer:**
+   ```bash
+   composer install
+   ```
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+3. **Salin file konfigurasi `.env` dan buat application key:**
+   ```bash
+   copy .env.example .env
+   php artisan key:generate
+   ```
 
-## Contributing
+4. **Sesuaikan pengaturan database dan sesi di dalam file `.env`:**
+   ```env
+   DB_CONNECTION=mysql
+   DB_HOST=127.0.0.1
+   DB_PORT=3306
+   DB_DATABASE=perpus
+   DB_USERNAME=root
+   DB_PASSWORD=
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+   SESSION_DRIVER=file
+   QUEUE_CONNECTION=sync
+   CACHE_STORE=file
+   ```
 
-## Code of Conduct
+5. **Setup Basis Data (`perpus`):**
+   - Buka `http://localhost/phpmyadmin` dan buat database baru bernama **`perpus`**.
+   - Pilih tab **Import** dan unggah file **`database/perpus.sql`** yang tersedia di dalam proyek ini.
+   - *(Opsional jika menggunakan database kosong)* Jalankan perintah migrasi:
+     ```bash
+     php artisan migrate --seed
+     ```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+6. **Jalankan server pengembangan Laravel:**
+   ```bash
+   php artisan config:clear
+   php artisan serve
+   ```
+   Buka browser dan akses **`http://127.0.0.1:8000`**.
