@@ -3,8 +3,9 @@
 Aplikasi manajemen perpustakaan dan katalog e-book berbasis web yang dibangun menggunakan framework **Laravel** untuk memenuhi Tugas Akhir Mata Kuliah **Pemrograman Website** (Dosen Pengampu: Yulian Ansori, S.Kom., M.Kom.).
 
 ## Anggota Kelompok
-1.**SITI MARIATUL QIBTIAH** — 3337250133 *(Konsep Aplikasi, Basis Data, Fitur Pengunjung & Halaman Katalog)*
-2. **DIMAS SETIAWAN** — 3337250022 *(Mode Baca, & Dashboard Anggota)*
+
+1. **SITI MARIATUL QIBTIAH** — 3337250133 *(Konsep Aplikasi, Basis Data, Fitur Pengunjung & Halaman Katalog)*
+2. **DIMAS SETIAWAN** — 3337250022 *(Mode Baca & Dashboard Anggota)*
 3. **LEANDRA VITA SATRIA** — 3337250088 *(Dashboard Administrator & Sirkulasi)*
 4. **RAFI DWI RADITHYA** — 3337250083 *(Arsitektur Kode Laravel, Routing, Eloquent ORM, & Blade)*
 
