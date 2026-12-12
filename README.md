@@ -10,7 +10,7 @@ Aplikasi manajemen perpustakaan dan katalog e-book berbasis web yang dibangun me
 4. **RAFI DWI RADITHYA** — 3337250083 *(Arsitektur Kode Laravel, Routing, Eloquent ORM, & Blade)*
 
 ## Link Video Presentasi
-- **YouTube:** [Tonton Video Presentasi Stella Library](https)
+- **YouTube:** [Tonton Video Presentasi Stella Library](https://youtu.be/mLOmbI6Q3fQ?si=3FigpTkhJNAbKoRY)
 
 ---
 
